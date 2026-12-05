@@ -1,7 +1,7 @@
 
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import React, { useEffect } from 'react';
+import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { MobileFrameShell } from '../components/MobileFrameShell';
 import { ExamProvider, useExam } from '../store/ExamContext';
@@ -32,17 +32,6 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
-  useEffect(() => {
-    if (
-      typeof window !== 'undefined' &&
-      'serviceWorker' in navigator
-    ) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/service-worker.js');
-      });
-    }
-  }, []);
-
   return (
     <SafeAreaProvider>
       <ExamProvider>
