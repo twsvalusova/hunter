@@ -1,0 +1,5 @@
+# Static export emits one HTML template per dynamic route. Serve it for any id
+# so deep links and page refreshes work (the service worker does the same offline).
+/test/*      /test/[id].html        200
+/results/*   /results/[id].html     200
+/category/*  /category/[slug].html  200
